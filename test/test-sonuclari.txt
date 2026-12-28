@@ -1,0 +1,56 @@
+Test tarihi: 29.12.2026
+Node v22.24.0, Google Chrome for Testing 159.0.8154.112 
+
+HESAP TESTLERİ
+TV-01 Seçenek kütüphanesi (FG-01)
+  GEÇTİ  Apartmandaki seçenek sayısı: 5
+  GEÇTİ  Okuldaki seçenek sayısı: 5
+TV-02 Hatalı girişte uyarı (FG-02)
+  GEÇTİ  Boş tüketim uyarı veriyor: true
+  GEÇTİ  Negatif tüketim uyarı veriyor: true
+  GEÇTİ  Sıfır fiyat uyarı veriyor: true
+  GEÇTİ  %150 hibe uyarı veriyor: true
+  GEÇTİ  Doğru giriş uyarı vermiyor: 
+TV-03 Hesap ve sıralama (FG-03)
+  GEÇTİ  Güneş paneli yıllık kazanç: 2000
+  GEÇTİ  Güneş paneli geri ödeme süresi: 12
+  GEÇTİ  Güneş paneli CO2 azalması: 18.8
+  GEÇTİ  Hızlı geri ödemede ilk sıra: Güneş paneli
+  GEÇTİ  Yüksek kazançta ilk sıra: Isı pompası
+  GEÇTİ  Düşük maliyette ilk sıra: Çatı yalıtımı
+  GEÇTİ  CO2 azalmasında ilk sıra: Güneş paneli
+TV-05 Senaryolar (FG-05)
+  GEÇTİ  Fiyat %20 artınca süre: 10
+  GEÇTİ  %30 hibe gelince süre: 8.4
+  GEÇTİ  40.000 € bütçede cephe yalıtımı uygun mu: false
+  GEÇTİ  40.000 € bütçede ısı pompası uygun mu: false
+  GEÇTİ  40.000 € bütçede güneş paneli uygun mu: true
+TV-06 Bina tipi şablonu (FG-06)
+  GEÇTİ  Okulda ilk sıra: Çatı yalıtımı
+TV-07 Rol sınırı (FG-07)
+  GEÇTİ  Yönetici denedi, maliyet: 24000
+  GEÇTİ  Mühendis değiştirdi, maliyet: 20000
+
+Bütün hesap testleri geçti.
+
+EKRAN TESTLERİ
+TV-04 Hesap açıklaması (FG-04)
+  GEÇTİ  10 hesabın 10 tanesi 4 adımda göründü
+TV-05 Senaryolar ekranda (FG-05)
+  GEÇTİ  Okulda %30 hibe ile süre 3,5 yıl yazdı
+  GEÇTİ  40.000 € bütçede 2 seçenek elendi
+  GEÇTİ  10.000 € bütçede uyarı yazdı
+TV-02 Hatalı giriş ekranda (FG-02)
+  GEÇTİ  Negatif tüketimde uyarı çıktı
+  GEÇTİ  Hatalı girişte sonuç gizlendi
+TV-07 Roller ekranda (FG-07)
+  GEÇTİ  Yönetici değer kutusu görmüyor
+  GEÇTİ  Mühendis 10 değer kutusu görüyor
+  GEÇTİ  Maliyet 20.000 € olunca süre 10 yıl oldu
+TV-08 Hız (KG-01)
+  GEÇTİ  20 denemenin en yavaşı 9 ms (sınır 2000 ms)
+TV-09 Veri dışarı gitmiyor (KG-02)
+  GEÇTİ  Dış sunucuya 0 istek
+Ek kontroller
+  GEÇTİ  Sayfada 0 kod hatası
+  GEÇTİ  Telefonda sayfa yana taşmıyor

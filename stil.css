@@ -1,0 +1,409 @@
+/* STİL DOSYASI: renkler, yazı tipleri ve sayfa düzeni */
+
+/* Yazı tipleri klasörden yüklenir, böylece dışarıya istek gitmez */
+@font-face { font-family: Gabarito; src: url(fontlar/gabarito-latin.woff2); font-weight: 400 900; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+20AC, U+2212; }
+@font-face { font-family: Gabarito; src: url(fontlar/gabarito-latin-ext.woff2); font-weight: 400 900; unicode-range: U+0100-02FF; }
+@font-face { font-family: Figtree; src: url(fontlar/figtree-latin.woff2); font-weight: 300 900; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+20AC, U+2212; }
+@font-face { font-family: Figtree; src: url(fontlar/figtree-latin-ext.woff2); font-weight: 300 900; unicode-range: U+0100-02FF; }
+
+/* Sayfada kullanılan renkler. Her seçeneğin kendi rengi var. */
+:root {
+  --gok: #BFE1EE;
+  --koyu: #17313E;
+  --soluk: #4C6470;
+  --cizgi: #D5E0E5;
+  --gunes: #F5B81F;
+  --cati: #C5492F;
+  --cephe: #2C7C93;
+  --pencere: #3D62B5;
+  --isi: #7B4B8E;
+}
+
+/* ---------- Genel ---------- */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--koyu);
+  font: 17px/1.5 Figtree, sans-serif;
+}
+h1, h2 {
+  margin: 0;
+  font-family: Gabarito, sans-serif;
+  line-height: 1.1;
+  text-wrap: balance; /* satırlar dengeli bölünsün */
+}
+button, input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+input {
+  border: 2px solid var(--koyu);
+  border-radius: 9px;
+  background: #fff;
+  padding: 9px 11px;
+  font-weight: 700;
+}
+:focus-visible {
+  outline: 3px solid var(--koyu);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.ic {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* Yan yana duran seçim düğmeleri */
+.grup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(23, 49, 62, 0.09);
+}
+.grup button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-weight: 600;
+}
+.grup button[aria-pressed="true"] {
+  background: var(--koyu);
+  color: #fff;
+}
+
+/* ---------- Üst bölüm ---------- */
+.sahne {
+  background: var(--gok);
+  overflow: hidden;
+}
+.ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+}
+.ust .grup button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 15px;
+}
+.ad {
+  font: 800 21px Gabarito, sans-serif;
+}
+.tanitim {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: end;
+}
+.metin {
+  align-self: center;
+  padding: 34px 0 52px;
+}
+.metin h1 {
+  font-size: 52px;
+}
+.metin p {
+  max-width: 34ch;
+  margin: 16px 0 22px;
+  font-size: 19px;
+}
+.girdiler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.girdiler input {
+  display: block;
+  width: 170px;
+  margin-top: 4px;
+  font-size: 19px;
+}
+.metin .hata {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #8E1B10;
+}
+
+/* ---------- Bina çizimi ---------- */
+#resimler svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+#resimler [data-parca] {
+  cursor: pointer;
+}
+.sekil-cephe { fill: #F6F1E4; }
+.sekil-cati { fill: #8A97A0; }
+.sekil-pencere { fill: #7E9CAA; }
+.sekil-pencere .cita { stroke: #F6F1E4; stroke-width: 3; }
+.sekil-gunes { display: none; fill: var(--koyu); stroke: var(--gunes); stroke-width: 4; }
+.sekil-isi { fill: #E9EEF0; stroke: var(--koyu); stroke-width: 2; }
+
+.etiket line { stroke: var(--koyu); stroke-width: 2; }
+.etiket circle { fill: var(--koyu); }
+.etiket rect { fill: #fff; stroke: var(--koyu); stroke-width: 2; }
+.etiket text { fill: var(--koyu); font: 700 16px Figtree, sans-serif; text-anchor: middle; }
+
+/* Seçilen parça kendi rengini alır */
+.secili-cati .sekil-cati, .secili-cati .etiket-cati rect { fill: var(--cati); }
+.secili-cephe .sekil-cephe { fill: #86B7C5; }
+.secili-cephe .etiket-cephe rect { fill: var(--cephe); }
+.secili-pencere .sekil-pencere, .secili-pencere .etiket-pencere rect { fill: var(--pencere); }
+.secili-isi .sekil-isi { fill: var(--isi); stroke: #fff; }
+.secili-isi .etiket-isi rect { fill: var(--isi); }
+.secili-gunes .sekil-gunes { display: inline; }
+.secili-gunes .etiket-gunes rect { fill: var(--gunes); }
+.secili-cati .etiket-cati text,
+.secili-cephe .etiket-cephe text,
+.secili-pencere .etiket-pencere text,
+.secili-isi .etiket-isi text { fill: #fff; }
+
+/* ---------- Senaryo ve ölçüt soruları ---------- */
+.sorular {
+  padding: 40px 0 26px;
+}
+.sorular h2 {
+  margin-bottom: 8px;
+  font: 600 16px Figtree, sans-serif;
+}
+.senaryo-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+#senaryo-kutusu {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+#senaryo-kutusu input {
+  width: 110px;
+  font-size: 17px;
+}
+.not {
+  margin: 8px 0 18px;
+  font-size: 15px;
+  color: var(--soluk);
+}
+.cevap {
+  max-width: 36ch;
+  margin: 0 0 26px;
+  font: 700 36px/1.1 Gabarito, sans-serif;
+  text-wrap: balance;
+}
+
+/* ---------- Seçenek listesi ---------- */
+/* Her satır ve noktanın rengi seçeneğe göre belirlenir */
+.gunes { --renk: var(--gunes); }
+.cati { --renk: var(--cati); }
+.cephe { --renk: var(--cephe); }
+.pencere { --renk: var(--pencere); }
+.isi { --renk: var(--isi); }
+
+.satir {
+  padding: 18px 0;
+  border-top: 2px solid var(--cizgi);
+}
+.elendi {
+  opacity: 0.6;
+}
+.bilgiler {
+  display: grid;
+  grid-template-columns: 2.3fr 1.05fr 1fr 0.85fr 0.95fr 2.7fr;
+  gap: 16px;
+  align-items: center;
+}
+.isim {
+  padding-left: 12px;
+  border-left: 14px solid var(--renk);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.isim small {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--soluk);
+}
+.kazanan .isim {
+  border-left-width: 26px;
+  font-size: 22px;
+}
+.rozet {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--koyu);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: normal;
+}
+.deger span, .deger s, .grafik span {
+  display: block;
+  font-size: 14px;
+  color: var(--soluk);
+}
+.deger b {
+  font: 700 21px Gabarito, sans-serif;
+  white-space: nowrap;
+}
+
+/* Çubuk grafik */
+.yol {
+  position: relative;
+  height: 40px;
+  margin-top: 5px;
+  border-radius: 6px;
+  background: #EDF3F5;
+}
+.cubuk {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--renk);
+}
+.kesik-cizgi {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  border-left: 3px dashed var(--koyu);
+}
+.cubuk-yazi {
+  position: absolute;
+  top: 6px;
+  padding: 0 10px;
+  font: 700 20px/28px Gabarito, sans-serif;
+  white-space: nowrap;
+}
+
+/* Mühendisin değiştirebildiği kutular */
+.muhendis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 12px 0 0 26px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.muhendis input {
+  display: block;
+  width: 130px;
+  margin-top: 4px;
+}
+
+/* "Nasıl hesaplandı?" bölümü */
+.nasil {
+  margin: 12px 0 0 26px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--soluk);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.adimlar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 10px 0 4px 26px;
+  padding: 0;
+  border: 2px solid var(--koyu);
+  border-radius: 12px;
+  list-style: none;
+}
+.adimlar li {
+  padding: 14px 16px;
+}
+.adimlar span {
+  font-weight: 600;
+}
+.adimlar b {
+  display: block;
+  margin: 6px 0;
+  font: 700 19px/1.3 Gabarito, sans-serif;
+}
+.adimlar i {
+  font-size: 15px;
+  font-style: normal;
+  color: var(--soluk);
+}
+
+/* ---------- Senaryo tablosu ---------- */
+.ozet {
+  padding: 26px 0 8px;
+  border-top: 2px solid var(--cizgi);
+}
+.ozet h2 {
+  font-size: 28px;
+}
+.ozet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ozet th, .ozet td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 2px solid var(--cizgi);
+  text-align: left;
+}
+.ozet td {
+  font-weight: 600;
+}
+.ozet th {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--soluk);
+}
+.nokta {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 9px;
+  border-radius: 4px;
+  background: var(--renk);
+}
+.dip {
+  max-width: 75ch;
+  padding: 14px 0 48px;
+  font-size: 15px;
+  color: var(--soluk);
+}
+
+/* ---------- Telefon ve tablet ---------- */
+@media (max-width: 900px) {
+  .tanitim { grid-template-columns: 1fr; gap: 0; }
+  .metin { padding: 24px 0 8px; }
+  .metin h1 { font-size: 36px; }
+  .cevap { font-size: 27px; }
+  .grup button { padding: 10px 11px; font-size: 15px; }
+  .girdiler label { flex: 1; }
+  .girdiler input { width: 100%; }
+  .bilgiler { grid-template-columns: 1fr 1fr; }
+  .isim, .grafik { grid-column: 1 / 3; }
+  .adimlar { grid-template-columns: 1fr; }
+  .nasil, .adimlar, .muhendis { margin-left: 0; }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RENO-KIYAS, bina yenileme karar aracı</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+  <!-- ÜST BÖLÜM: bina seçimi, giriş kutuları ve bina çizimi -->
+  <header class="sahne">
+    <div class="ic">
+
+      <div class="ust">
+        <span class="ad">RENO-KIYAS</span>
+        <div class="grup" id="rol" role="group" aria-label="Rol">
+          <button data-secim="yonetici">Yönetici</button>
+          <button data-secim="muhendis">Mühendis</button>
+        </div>
+      </div>
+
+      <div class="tanitim">
+        <div class="metin">
+          <h1>Hangi yenileme bu binaya uygun?</h1>
+          <p id="tanim"></p>
+
+          <div class="grup" id="bina" role="group" aria-label="Bina seç">
+            <button data-secim="apartman">Apartman, İstanbul</button>
+            <button data-secim="okul">Okul, Leipzig</button>
+          </div>
+
+          <div class="girdiler">
+            <label>Yıllık enerji (kWh)
+              <input id="tuketim" inputmode="decimal" autocomplete="off">
+            </label>
+            <label>1 kWh fiyatı (€)
+              <input id="fiyat" inputmode="decimal" autocomplete="off">
+            </label>
+          </div>
+          <p class="hata" id="hata" role="alert"></p>
+        </div>
+
+        <!-- Çizimler. Hangi parçanın renkleneceğini ekran.js belirler. -->
+        <div id="resimler">
+          <div id="resim-apartman">
+          <svg viewBox="0 0 560 460" role="img" aria-label="Apartman çizimi">
+            <!-- güneş ve zemin -->
+            <circle cx="48" cy="70" r="30" fill="#FFF4CF"/>
+            <rect x="-900" y="430" width="2400" height="40" fill="#7FA36B"/>
+            <!-- duvar ve çatı -->
+            <rect class="sekil-cephe" data-parca="cephe" x="110" y="118" width="250" height="312"/>
+            <polygon class="sekil-cati" data-parca="cati" points="92,118 140,48 330,48 378,118"/>
+            <!-- güneş panelleri -->
+            <g class="sekil-gunes" data-parca="gunes">
+              <polygon points="124,109 150,59 187,59 173,109"/>
+              <polygon points="182,109 194,59 231,59 230,109"/>
+              <polygon points="240,109 239,59 276,59 288,109"/>
+              <polygon points="297,109 283,59 320,59 346,109"/>
+            </g>
+            <!-- pencereler ve ortalarındaki çıta -->
+            <g class="sekil-pencere" data-parca="pencere">
+              <rect x="124" y="138" width="35" height="26"/> <rect x="186" y="138" width="35" height="26"/>
+              <rect x="249" y="138" width="35" height="26"/> <rect x="311" y="138" width="35" height="26"/>
+              <rect x="124" y="186" width="35" height="26"/> <rect x="186" y="186" width="35" height="26"/>
+              <rect x="249" y="186" width="35" height="26"/> <rect x="311" y="186" width="35" height="26"/>
+              <rect x="124" y="234" width="35" height="26"/> <rect x="186" y="234" width="35" height="26"/>
+              <rect x="249" y="234" width="35" height="26"/> <rect x="311" y="234" width="35" height="26"/>
+              <rect x="124" y="282" width="35" height="26"/> <rect x="186" y="282" width="35" height="26"/>
+              <rect x="249" y="282" width="35" height="26"/> <rect x="311" y="282" width="35" height="26"/>
+              <rect x="124" y="330" width="35" height="26"/> <rect x="186" y="330" width="35" height="26"/>
+              <rect x="249" y="330" width="35" height="26"/> <rect x="311" y="330" width="35" height="26"/>
+              <path class="cita" d="M141 138v26 M203 138v26 M266 138v26 M328 138v26 M141 186v26 M203 186v26 M266 186v26 M328 186v26 M141 234v26 M203 234v26 M266 234v26 M328 234v26 M141 282v26 M203 282v26 M266 282v26 M328 282v26 M141 330v26 M203 330v26 M266 330v26 M328 330v26"/>
+            </g>
+            <!-- kapı -->
+            <rect x="214" y="376" width="42" height="54" rx="3" fill="#17313E"/>
+            <!-- ısı pompası -->
+            <g class="sekil-isi" data-parca="isi">
+              <rect x="382" y="386" width="46" height="44" rx="4"/>
+              <circle cx="405" cy="408" r="14"/>
+              <path d="M405 396v24 M393 408h24"/>
+            </g>
+            <!-- etiketler -->
+            <g class="etiket etiket-gunes" data-parca="gunes">
+              <line x1="290" y1="64" x2="432" y2="34"/>
+              <circle cx="290" cy="64" r="5"/>
+              <rect x="428" y="16" width="120" height="36" rx="9"/>
+              <text x="488" y="40">Güneş paneli</text>
+            </g>
+            <g class="etiket etiket-cati" data-parca="cati">
+              <line x1="356" y1="106" x2="432" y2="92"/>
+              <circle cx="356" cy="106" r="5"/>
+              <rect x="428" y="74" width="62" height="36" rx="9"/>
+              <text x="459" y="98">Çatı</text>
+            </g>
+            <g class="etiket etiket-cephe" data-parca="cephe">
+              <line x1="357" y1="222" x2="432" y2="190"/>
+              <circle cx="357" cy="222" r="5"/>
+              <rect x="428" y="172" width="74" height="36" rx="9"/>
+              <text x="465" y="196">Cephe</text>
+            </g>
+            <g class="etiket etiket-pencere" data-parca="pencere">
+              <line x1="329" y1="288" x2="432" y2="260"/>
+              <circle cx="329" cy="288" r="5"/>
+              <rect x="428" y="242" width="88" height="36" rx="9"/>
+              <text x="472" y="266">Pencere</text>
+            </g>
+            <g class="etiket etiket-isi" data-parca="isi">
+              <line x1="408" y1="384" x2="432" y2="346"/>
+              <circle cx="408" cy="384" r="5"/>
+              <rect x="428" y="328" width="110" height="36" rx="9"/>
+              <text x="483" y="352">Isı pompası</text>
+            </g>
+          </svg>
+          </div>
+          <div id="resim-okul" hidden>
+          <svg viewBox="0 0 560 460" role="img" aria-label="Okul çizimi">
+            <!-- güneş ve zemin -->
+            <circle cx="90" cy="70" r="30" fill="#FFF4CF"/>
+            <rect x="-900" y="430" width="2400" height="40" fill="#7FA36B"/>
+            <!-- duvar ve çatı -->
+            <rect class="sekil-cephe" data-parca="cephe" x="34" y="235" width="350" height="195"/>
+            <polygon class="sekil-cati" data-parca="cati" points="16,235 64,169 354,169 402,235"/>
+            <!-- güneş panelleri -->
+            <g class="sekil-gunes" data-parca="gunes">
+              <polygon points="48,226 74,180 113,180 94,226"/>
+              <polygon points="103,226 120,180 159,180 149,226"/>
+              <polygon points="158,226 167,180 205,180 205,226"/>
+              <polygon points="213,226 213,180 251,180 260,226"/>
+              <polygon points="269,226 259,180 298,180 315,226"/>
+              <polygon points="324,226 305,180 344,180 370,226"/>
+            </g>
+            <!-- pencereler ve ortalarındaki çıta -->
+            <g class="sekil-pencere" data-parca="pencere">
+              <rect x="47" y="255" width="33" height="51"/> <rect x="105" y="255" width="33" height="51"/>
+              <rect x="164" y="255" width="33" height="51"/> <rect x="222" y="255" width="33" height="51"/>
+              <rect x="280" y="255" width="33" height="51"/> <rect x="338" y="255" width="33" height="51"/>
+              <rect x="47" y="350" width="33" height="51"/> <rect x="105" y="350" width="33" height="51"/>
+              <rect x="280" y="350" width="33" height="51"/> <rect x="338" y="350" width="33" height="51"/>
+              <path class="cita" d="M63 255v51 M121 255v51 M180 255v51 M238 255v51 M296 255v51 M354 255v51 M63 350v51 M121 350v51 M296 350v51 M354 350v51"/>
+            </g>
+            <!-- kapı -->
+            <rect x="188" y="376" width="42" height="54" rx="3" fill="#17313E"/>
+            <!-- ısı pompası -->
+            <g class="sekil-isi" data-parca="isi">
+              <rect x="406" y="386" width="46" height="44" rx="4"/>
+              <circle cx="429" cy="408" r="14"/>
+              <path d="M429 396v24 M417 408h24"/>
+            </g>
+            <!-- etiketler -->
+            <g class="etiket etiket-gunes" data-parca="gunes">
+              <line x1="314" y1="185" x2="432" y2="120"/>
+              <circle cx="314" cy="185" r="5"/>
+              <rect x="428" y="102" width="120" height="36" rx="9"/>
+              <text x="488" y="126">Güneş paneli</text>
+            </g>
+            <g class="etiket etiket-cati" data-parca="cati">
+              <line x1="380" y1="223" x2="432" y2="172"/>
+              <circle cx="380" cy="223" r="5"/>
+              <rect x="428" y="154" width="62" height="36" rx="9"/>
+              <text x="459" y="178">Çatı</text>
+            </g>
+            <g class="etiket etiket-cephe" data-parca="cephe">
+              <line x1="381" y1="262" x2="432" y2="232"/>
+              <circle cx="381" cy="262" r="5"/>
+              <rect x="428" y="214" width="74" height="36" rx="9"/>
+              <text x="465" y="238">Cephe</text>
+            </g>
+            <g class="etiket etiket-pencere" data-parca="pencere">
+              <line x1="355" y1="292" x2="432" y2="288"/>
+              <circle cx="355" cy="292" r="5"/>
+              <rect x="428" y="270" width="88" height="36" rx="9"/>
+              <text x="472" y="294">Pencere</text>
+            </g>
+            <g class="etiket etiket-isi" data-parca="isi">
+              <line x1="432" y1="384" x2="432" y2="346"/>
+              <circle cx="432" cy="384" r="5"/>
+              <rect x="428" y="328" width="110" height="36" rx="9"/>
+              <text x="483" y="352">Isı pompası</text>
+            </g>
+          </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="ic">
+
+    <!-- SORULAR: senaryo ve ölçüt seçimi -->
+    <section class="sorular">
+      <h2>Senaryo</h2>
+      <div class="senaryo-satiri">
+        <div class="grup" id="senaryo" role="group" aria-label="Senaryo">
+          <button data-secim="bugun">Bugünkü durum</button>
+          <button data-secim="fiyat">Enerji fiyatı değişirse</button>
+          <button data-secim="hibe">Hibe desteği gelirse</button>
+          <button data-secim="butce">Bütçe sınırlıysa</button>
+        </div>
+        <label id="senaryo-kutusu" hidden>
+          <span id="senaryo-etiketi"></span>
+          <input id="senaryo-degeri" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <p class="not" id="senaryo-notu"></p>
+
+      <h2>Öncelikli ölçüt</h2>
+      <div class="grup" id="olcut" role="group" aria-label="Öncelikli ölçüt">
+        <button data-secim="sure">Hızlı geri ödeme</button>
+        <button data-secim="kazanc">Yüksek kazanç</button>
+        <button data-secim="maliyet">Düşük maliyet</button>
+        <button data-secim="co2">CO₂ azalması</button>
+      </div>
+    </section>
+
+    <!-- SONUÇ: bu bölümlerin içini ekran.js doldurur -->
+    <p class="cevap" id="cevap" aria-live="polite"></p>
+    <section id="liste"></section>
+    <section class="ozet" id="ozet"></section>
+
+    <p class="dip">Bina bilgileri, maliyetler ve tasarruf oranları örnektir, gerçek fiyat teklifi değildir. Araç karar vermez, seçenekleri aynı ölçütlerle gösterir.</p>
+  </main>
+
+  <script src="veri.js"></script>
+  <script src="hesap.js"></script>
+  <script src="ekran.js"></script>
+</body>
+</html>
