@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Tarayıcı sekmesinde görünen küçük bina simgesi -->
+  <rect width="32" height="32" rx="7" fill="#17313E"/>
+  <polygon points="5,15 16,6 27,15" fill="#F5B81F"/>
+  <rect x="9" y="15" width="14" height="11" fill="#F6F1E4"/>
+  <rect x="14" y="19" width="4" height="7" fill="#17313E"/>
+</svg>

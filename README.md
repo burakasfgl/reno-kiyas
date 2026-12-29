@@ -5,6 +5,7 @@ Bina yenileme seçeneklerini karşılaştıran basit bir web sayfası.
 - Ders: Yazılım Geliştirme Gereksinimleri ve Proje Yönetimi, final projesi
 - Proje: P20, Bina Yenileme Karar Destek Aracı
 - Hazırlayan: Burak Sofuoğlu, 2503013044
+- Demo: https://reno-kiyas.vercel.app
 
 ## Ne yapar?
 
@@ -14,7 +15,7 @@ Enerji fiyatı değişirse, hibe gelirse veya bütçe sınırlıysa sonucun nas�
 
 ## Nasıl çalıştırılır?
 
-Kurulum gerekmez. Dosyaları indirip `index.html` dosyasını tarayıcıda açmak yeterlidir.
+Kurulum gerekmez. Demo linki açılabilir veya dosyalar indirilip `index.html` dosyası tarayıcıda açılabilir.
 
 ## Nasıl hesaplar?
 
@@ -36,6 +37,7 @@ Kurulum gerekmez. Dosyaları indirip `index.html` dosyasını tarayıcıda açma
 | `hesap.js` | Hesaplama, sıralama ve giriş kontrolü |
 | `ekran.js` | Düğmeler ve sonucun ekrana yazılması |
 | `test/` | Testler, sonuçları ve ekran görüntüleri |
+| `ikon.svg` | Tarayıcı sekmesindeki simge |
 | `fontlar/` | Kullanılan yazı tipleri (SIL Open Font License) |
 
 ## Testler
